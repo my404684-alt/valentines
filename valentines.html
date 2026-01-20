@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supreme Valentine | 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ffb3c1;
+            --cherry: #4b000a;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            perspective: 2000px;
+        }
+
+        .aurora {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, var(--cherry), #000);
+            z-index: -1;
+        }
+
+        .card-container {
+            transition: transform 0.2s ease-out;
+            transform-style: preserve-3d;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 60px;
+            padding: 80px 60px;
+            width: 420px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 80px 150px rgba(0, 0, 0, 0.7);
+            transform-style: preserve-3d;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.8rem;
+            margin: 0;
+            transform: translateZ(50px);
+            background: linear-gradient(to bottom, #fff, var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .heart-main {
+            font-size: 100px;
+            margin: 30px 0;
+            display: inline-block;
+            transform: translateZ(80px);
+            animation: breathe 1.5s infinite ease-in-out;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px; /* Keeps them side-by-side */
+            margin-top: 40px;
+            transform: translateZ(40px);
+        }
+
+        button {
+            padding: 18px 40px;
+            border: none;
+            border-radius: 100px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .yes {
+            background: var(--primary);
+            color: white;
+        }
+
+        .yes:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px var(--primary);
+        }
+
+        .no {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid white;
+        }
+
+        .no:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .success-content {
+            display: none;
+            transform: translateZ(50px);
+            animation: fadeIn 1s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            pointer-events: none;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(0); opacity: 1; }
+            to { transform: translateY(-120vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="aurora"></div>
+
+    <div class="card-container" id="tiltCard">
+        <div class="card">
+            <div id="ask-screen">
+                <p style="letter-spacing: 5px; font-size: 0.7rem; opacity: 0.5; margin-bottom: 10px;">NEURAL ARCHIVE // 2026</p>
+                <h1>Will you be mine?</h1>
+                <div class="heart-main">💖</div>
+                <div class="buttons">
+                    <button class="yes" onclick="celebrate()">Yes</button>
+                    <button class="no" onclick="alert('Try clicking the other button! 😉')">No</button>
+                </div>
+            </div>
+
+            <div id="success-screen" class="success-content">
+                <h1 style="font-size: 4rem;">Infinite Love!</h1>
+                <p>LINK ESTABLISHED ❤️</p>
+                <div style="font-size: 60px; margin-top: 20px;">🌹👑💍🥂</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cardContainer = document.getElementById('tiltCard');
+
+        // 3D Tilt Effect
+        document.body.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            cardContainer.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        function celebrate() {
+            document.getElementById('ask-screen').style.display = 'none';
+            document.getElementById('success-screen').style.display = 'block';
+            
+            // Shift aurora to brighter pink
+            document.querySelector('.aurora').style.background = 'radial-gradient(circle at 50% 50%, #ff4d6d, #000)';
+
+            setInterval(createHeart, 150);
+        }
+
+        function createHeart() {
+            const h = document.createElement('div');
+            h.className = 'floating-heart';
+            h.innerHTML = '❤️';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            h.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
